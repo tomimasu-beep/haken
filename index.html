@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXTHIRE AI — 株式会社派遣ネッツ</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#1E1B4B;--navy2:#2D2A6E;
+  --ind:#4F46E5;--ind2:#4338CA;--ind-l:#EEF0FF;
+  --cor:#FF6B4A;--cor2:#E85A3A;--cor-l:#FFEDE8;
+  --teal:#0EA5A0;--teal-l:#E6FBF9;
+  --amb:#F59E0B;--amb-l:#FFF6E5;
+  --emr:#10B981;--emr-l:#E7F9F1;
+  --red:#EF4444;--red-l:#FEECEC;
+  --pur:#9333EA;--pur-l:#F5E8FE;
+  --bg:#F6F7FC;--bw:#FFFFFF;--bd:#E4E7F5;
+  --tx:#1B1B2F;--tm:#6B7089;--sw:238px;
+}
+body{font-family:'Hiragino Kaku Gothic ProN','Meiryo',sans-serif;font-size:13px;color:var(--tx);background:var(--bg);display:flex;height:100vh;overflow:hidden}
+#sb{width:var(--sw);background:var(--navy);display:flex;flex-direction:column;height:100vh;flex-shrink:0;overflow-y:auto}
+#sb::-webkit-scrollbar{width:5px}#sb::-webkit-scrollbar-thumb{background:var(--navy2);border-radius:4px}
+.sb-logo{padding:15px 16px;border-bottom:1px solid var(--navy2);display:flex;align-items:center;gap:9px;flex-shrink:0}
+.sb-logo-ico{width:34px;height:34px;background:linear-gradient(135deg,var(--cor),var(--ind));border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.sb-logo-t{font-size:12.5px;font-weight:700;color:#fff}.sb-logo-s{font-size:9.5px;color:#9C9FD9}
+.sb-sec{padding:13px 16px 4px;font-size:9.5px;font-weight:700;color:#8B8FD4;letter-spacing:.8px;flex-shrink:0;display:flex;align-items:center;gap:5px}
+.sb-sec-badge{font-size:8px;background:rgba(255,107,74,.25);color:#FFB199;padding:1px 5px;border-radius:4px;font-weight:700}
+.nav{display:flex;align-items:center;gap:8px;padding:7.5px 16px;cursor:pointer;color:#B7B9E6;font-size:12px;border-left:3px solid transparent;transition:all .15s;flex-shrink:0}
+.nav:hover{background:rgba(255,255,255,.06);color:#fff}
+.nav.on{background:rgba(255,107,74,.14);color:#FF9478;border-left-color:var(--cor)}
+.nav-badge{margin-left:auto;font-size:8.5px;padding:1px 5px;border-radius:4px;font-weight:700}
+.nav-badge.key{background:rgba(255,107,74,.25);color:#FFB199}
+.nav-badge.new{background:rgba(14,165,160,.3);color:#5EEAE0}
+.sb-div{border-top:1px solid var(--navy2);margin:5px 0;flex-shrink:0}
+.sb-reset{margin:8px 12px;flex-shrink:0}
+.sb-reset-btn{width:100%;padding:7px;background:rgba(255,255,255,.07);color:#B7B9E6;border:1px solid var(--navy2);border-radius:6px;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit}
+.sb-reset-btn:hover{background:rgba(255,255,255,.13);color:#fff}
+.sb-foot{padding:12px 16px;border-top:1px solid var(--navy2);display:flex;align-items:center;gap:8px;flex-shrink:0;margin-top:auto}
+.av{width:28px;height:28px;border-radius:50%;background:var(--ind);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;flex-shrink:0}
+.sb-fn{font-size:11px;color:#fff;font-weight:700}.sb-fd{font-size:9.5px;color:#9C9FD9}
+
+#main{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.pg{display:none;flex-direction:column;height:100%;overflow:hidden}
+.pg.on{display:flex}
+.ph{background:var(--bw);border-bottom:1px solid var(--bd);padding:12px 26px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.ph-t{font-size:14.5px;font-weight:700}.ph-s{font-size:11px;color:var(--tm);margin-top:2px}
+.bdg{display:inline-flex;align-items:center;padding:3px 10px;border-radius:20px;font-size:10px;font-weight:700;white-space:nowrap}
+.bdg-i{background:var(--ind-l);color:var(--ind)}.bdg-c{background:var(--cor-l);color:var(--cor2)}
+.bdg-t{background:var(--teal-l);color:var(--teal)}.bdg-a{background:var(--amb-l);color:#9A6300}
+.bdg-e{background:var(--emr-l);color:var(--emr)}.bdg-p{background:var(--pur-l);color:var(--pur)}
+
+/* HOME */
+.body{flex:1;overflow-y:auto;padding:20px 26px}
+.welcome{background:linear-gradient(120deg,var(--navy) 0%,#2E2A78 55%,#4338CA 100%);border-radius:16px;padding:24px;color:#fff;margin-bottom:18px;position:relative;overflow:hidden}
+.welcome::after{content:'🚀';position:absolute;right:22px;top:50%;transform:translateY(-50%);font-size:70px;opacity:.08}
+.w-badge{display:inline-block;background:rgba(255,107,74,.22);border:1px solid rgba(255,107,74,.4);color:#FFB199;padding:2px 11px;border-radius:20px;font-size:10px;margin-bottom:10px;font-weight:700;letter-spacing:.4px}
+.w-title{font-size:19px;font-weight:700;margin-bottom:7px}
+.w-desc{font-size:12px;color:rgba(255,255,255,.78);line-height:1.7;max-width:760px}
+.w-tags{display:flex;gap:6px;margin-top:11px;flex-wrap:wrap}
+.w-tag{background:rgba(255,255,255,.1);color:rgba(255,255,255,.9);padding:3px 11px;border-radius:20px;font-size:10px}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:18px}
+.stat{background:var(--bw);border:1px solid var(--bd);border-radius:10px;padding:13px;text-align:center}
+.stat-n{font-size:21px;font-weight:700;color:var(--ind);line-height:1}
+.stat-l{font-size:9.5px;color:var(--tm);margin-top:4px;line-height:1.4}
+.phase-block{margin-bottom:20px}
+.phase-hd{display:flex;align-items:center;gap:9px;margin-bottom:11px}
+.phase-num{width:24px;height:24px;border-radius:7px;color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.phase-t{font-size:13px;font-weight:700}
+.phase-s{font-size:10.5px;color:var(--tm)}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:11px}
+.card{background:var(--bw);border:1px solid var(--bd);border-radius:13px;padding:15px;cursor:pointer;transition:all .15s;display:flex;flex-direction:column}
+.card:hover{border-color:var(--ind);box-shadow:0 6px 18px rgba(79,70,229,.13);transform:translateY(-2px)}
+.card-ico{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:17px;margin-bottom:9px}
+.card-t{font-size:12.5px;font-weight:700;margin-bottom:4px;line-height:1.4}
+.card-d{font-size:10.5px;color:var(--tm);line-height:1.55;margin-bottom:10px;flex:1}
+.card-btn{display:inline-flex;align-items:center;gap:4px;padding:5px 12px;border-radius:6px;border:none;font-size:10.5px;font-weight:700;cursor:pointer;font-family:inherit;color:#fff;align-self:flex-start}
+.card-star{position:absolute;top:10px;right:10px;font-size:10px}
+
+/* AGENT WORKBENCH (generic engine) */
+.wb-body{flex:1;overflow-y:auto;padding:18px 26px}
+.wb-layout{display:grid;grid-template-columns:360px 1fr;gap:16px;align-items:start}
+.panel{background:var(--bw);border:1px solid var(--bd);border-radius:13px;overflow:hidden}
+.panel-hd{color:#fff;padding:12px 16px;display:flex;align-items:center;gap:9px}
+.panel-ico{width:30px;height:30px;background:rgba(255,255,255,.22);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.panel-t{font-size:12.5px;font-weight:700}.panel-s{font-size:10px;color:rgba(255,255,255,.75)}
+.panel-bd{padding:15px}
+.fg{margin-bottom:12px}
+.fl{font-size:11px;font-weight:700;margin-bottom:5px;display:flex;gap:4px}
+.fl .req{color:var(--red)}
+.fi,.fs,.fta{width:100%;padding:7px 10px;border:1px solid var(--bd);border-radius:7px;font-size:12px;color:var(--tx);background:var(--bw);outline:none;font-family:inherit;transition:border .2s}
+.fta{resize:vertical;min-height:64px}
+.fi:focus,.fs:focus,.fta:focus{border-color:var(--ind)}
+.chk-row{display:flex;align-items:center;gap:7px;padding:6px 9px;border:1px solid var(--bd);border-radius:7px;margin-bottom:5px;font-size:11.5px;cursor:pointer}
+.chk-row input{accent-color:var(--ind)}
+.gen-btn{width:100%;padding:10px;color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:7px;margin-top:4px;transition:opacity .15s}
+.gen-btn:hover{opacity:.88}
+.gen-note{font-size:10px;color:var(--tm);text-align:center;margin-top:8px;line-height:1.5}
+.result-panel{background:var(--bw);border:1px solid var(--bd);border-radius:13px;overflow:hidden;min-height:420px;display:flex;flex-direction:column}
+.result-hd{border-bottom:1px solid var(--bd);padding:11px 16px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.result-t{font-size:12.5px;font-weight:700}
+.result-acts{display:flex;gap:6px}
+.rbtn{padding:5px 11px;border-radius:6px;border:1px solid var(--bd);background:var(--bw);font-size:10.5px;cursor:pointer;font-family:inherit;font-weight:700;color:var(--tm)}
+.rbtn:hover{border-color:var(--ind);color:var(--ind)}
+.result-bd{padding:18px;flex:1;overflow-y:auto}
+.r-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;height:380px;color:var(--tm);text-align:center;gap:9px}
+.r-empty-ico{font-size:38px;opacity:.28}
+.r-empty-t{font-size:13px;font-weight:700;color:var(--tx)}
+.r-empty-s{font-size:11px;max-width:280px;line-height:1.6}
+.spin-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;height:380px;gap:14px;color:var(--tm);font-size:12px}
+.spin{width:26px;height:26px;border:3px solid var(--ind-l);border-top-color:var(--ind);border-radius:50%;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.step-list{display:flex;flex-direction:column;gap:7px;font-size:11px;color:var(--tm)}
+.step-list .on{color:var(--ind);font-weight:700}
+.res-card{border:1px solid var(--bd);border-radius:10px;padding:13px 15px;margin-bottom:11px}
+.res-card-hd{font-size:12px;font-weight:700;margin-bottom:8px;display:flex;align-items:center;gap:7px}
+.res-card-bd{font-size:12px;line-height:1.85;white-space:pre-wrap}
+.res-ref{font-size:10px;color:var(--tm);margin-top:7px;padding-top:7px;border-top:1px dashed var(--bd)}
+.tone-i{border-left:4px solid var(--ind);background:#FAFAFF}
+.tone-c{border-left:4px solid var(--cor);background:#FFFBFA}
+.tone-t{border-left:4px solid var(--teal);background:#FAFFFE}
+.tone-a{border-left:4px solid var(--amb);background:#FFFDF7}
+.tone-e{border-left:4px solid var(--emr);background:#FAFFFC}
+.tone-r{border-left:4px solid var(--red);background:#FFFAFA}
+.tone-p{border-left:4px solid var(--pur);background:#FDFAFF}
+.tag{display:inline-flex;padding:2px 9px;border-radius:5px;font-size:10px;font-weight:700;margin:0 4px 4px 0}
+.res-table{width:100%;border-collapse:collapse;font-size:11.5px}
+.res-table th{text-align:left;padding:7px 9px;background:var(--bg);color:var(--tm);font-size:10.5px;border-bottom:1px solid var(--bd)}
+.res-table td{padding:8px 9px;border-bottom:1px solid var(--bd)}
+.bar-row{display:flex;align-items:center;gap:9px;margin-bottom:9px;font-size:11px}
+.bar-lbl{width:150px;flex-shrink:0;color:var(--tm)}
+.bar-track{flex:1;height:9px;background:var(--bg);border-radius:5px;overflow:hidden}
+.bar-fill{height:100%;border-radius:5px}
+.bar-val{width:42px;text-align:right;font-weight:700;flex-shrink:0}
+.step-card{border:1px solid var(--bd);border-radius:10px;padding:12px 14px;margin-bottom:10px;position:relative}
+.step-card::before{content:attr(data-n);position:absolute;left:-1px;top:-1px;width:24px;height:24px;background:var(--ind);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;border-radius:8px 0 8px 0}
+.step-hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;padding-left:26px}
+.step-title{font-size:11.5px;font-weight:700}
+.step-subj{font-size:11px;color:var(--ind);font-weight:700;margin-bottom:5px;padding-left:26px}
+.step-body{font-size:11.5px;line-height:1.75;color:var(--tx);padding-left:26px;white-space:pre-wrap}
+.timeline{position:relative;padding-left:20px}
+.timeline::before{content:'';position:absolute;left:5px;top:4px;bottom:4px;width:2px;background:var(--bd)}
+.tl-item{position:relative;margin-bottom:16px}
+.tl-item::before{content:'';position:absolute;left:-19px;top:3px;width:10px;height:10px;border-radius:50%;background:var(--ind);border:2px solid #fff;box-shadow:0 0 0 2px var(--ind)}
+.tl-y{font-size:10px;font-weight:700;color:var(--ind)}
+.tl-t{font-size:12px;font-weight:700;margin:2px 0}
+.tl-s{font-size:11px;color:var(--tm);line-height:1.6}
+.fb-wrap{display:flex;align-items:center;gap:7px;margin-top:14px;padding-top:12px;border-top:1px solid var(--bd);flex-wrap:wrap}
+.fb-lbl{font-size:10.5px;color:var(--tm)}
+.fb-btn{display:inline-flex;align-items:center;gap:4px;padding:4px 12px;border-radius:20px;border:1px solid var(--bd);background:var(--bw);font-size:11px;cursor:pointer;color:var(--tm);font-family:inherit;transition:all .15s}
+.fb-btn:hover{border-color:var(--ind);color:var(--ind)}
+.fb-btn.good.on{background:var(--emr-l);border-color:var(--emr);color:var(--emr)}
+.fb-btn.bad.on{background:var(--red-l);border-color:var(--red);color:var(--red)}
+.appr-box{margin-top:14px;border:1px solid var(--bd);border-radius:10px;overflow:hidden}
+.appr-hd{background:var(--navy);color:#fff;padding:9px 14px;font-size:11.5px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+.appr-bd{padding:12px 14px;background:#FAFBFF;font-size:11.5px}
+.appr-btns{display:flex;gap:8px;margin-top:8px}
+.abtn{flex:1;padding:8px;border-radius:7px;font-size:11.5px;font-weight:700;cursor:pointer;font-family:inherit;border:1px solid var(--bd)}
+.abtn.ok{background:var(--emr);color:#fff;border:none}
+.abtn.ng{background:#fff;color:var(--red);border:1px solid #F3B7B7}
+.appr-result{margin-top:8px;font-size:11.5px;font-weight:700;padding:8px 11px;border-radius:7px;display:none}
+.appr-result.show{display:block}
+.appr-result.ok{background:var(--emr-l);color:var(--emr)}
+
+/* CHAT (shared) */
+.chat-wrap{background:var(--bw);border:1px solid var(--bd);border-radius:13px;overflow:hidden;display:flex;flex-direction:column;height:100%}
+.chat-msgs{flex:1;overflow-y:auto;padding:16px 20px;display:flex;flex-direction:column;gap:12px;background:var(--bg)}
+.cwel{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1;text-align:center;padding:20px}
+.cwel-ico{font-size:38px;opacity:.3;margin-bottom:9px}
+.cwel-t{font-size:13.5px;font-weight:700;margin-bottom:6px}
+.cwel-s{font-size:11.5px;color:var(--tm);line-height:1.6;margin-bottom:13px}
+.suggs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:600px}
+.sugg{background:var(--bw);border:1px solid var(--bd);border-radius:20px;padding:6px 14px;font-size:11px;cursor:pointer;color:var(--tx);font-family:inherit;transition:all .15s}
+.sugg:hover{border-color:var(--ind);background:var(--ind-l);color:var(--ind)}
+.mrow{display:flex;gap:8px;max-width:720px;width:100%}
+.mrow.u{flex-direction:row-reverse;margin-left:auto}
+.mav{width:27px;height:27px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0;color:#fff}
+.mb{padding:10px 14px;border-radius:10px;font-size:12px;line-height:1.75;max-width:620px;white-space:pre-wrap}
+.mb.ai{background:var(--bw);border:1px solid var(--bd);border-radius:2px 10px 10px 10px}
+.mb.u{background:var(--ind);color:#fff;border-radius:10px 2px 10px 10px}
+.typing{display:flex;gap:4px;align-items:center;padding:6px 0}
+.dot{width:6px;height:6px;background:var(--ind);border-radius:50%;animation:bn 1.2s infinite;opacity:.5}
+.dot:nth-child(2){animation-delay:.2s}.dot:nth-child(3){animation-delay:.4s}
+@keyframes bn{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-5px)}}
+.chat-ft{background:var(--bw);border-top:1px solid var(--bd);padding:11px 16px;flex-shrink:0}
+.chat-row{display:flex;gap:8px;align-items:flex-end}
+.chat-in{flex:1;border:1px solid var(--bd);border-radius:8px;padding:8px 12px;font-size:12px;resize:none;outline:none;font-family:inherit;min-height:38px;max-height:100px;background:var(--bw);color:var(--tx)}
+.chat-in:focus{border-color:var(--ind)}
+.send-btn{width:38px;height:38px;background:var(--ind);border:none;border-radius:8px;color:#fff;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.send-btn:hover{opacity:.88}
+
+/* KNOWLEDGE */
+.kstats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+.kstat{background:var(--bw);border:1px solid var(--bd);border-radius:10px;padding:13px;display:flex;align-items:center;gap:10px}
+.kstat-ico{font-size:22px}.kstat-n{font-size:19px;font-weight:700;color:var(--ind)}.kstat-l{font-size:9.5px;color:var(--tm)}
+.up-area{border:2px dashed var(--bd);border-radius:10px;padding:24px;text-align:center;color:var(--tm);cursor:pointer;margin-bottom:16px;transition:all .2s}
+.up-area:hover{border-color:var(--ind);color:var(--ind);background:var(--ind-l)}
+.up-ico{font-size:26px;margin-bottom:6px}.up-t{font-size:12px;font-weight:700}.up-s{font-size:10px;margin-top:2px}
+.sec-t{font-size:11px;font-weight:700;color:var(--tm);margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.sec-t::after{content:'';flex:1;height:1px;background:var(--bd)}
+.doc{background:var(--bw);border:1px solid var(--bd);border-radius:9px;padding:11px 14px;display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.doc:hover{border-color:var(--ind)}
+.doc-ico{font-size:21px;flex-shrink:0}.doc-info{flex:1;min-width:0}
+.doc-n{font-size:12px;font-weight:700;margin-bottom:2px}
+.doc-m{font-size:10px;color:var(--tm);display:flex;gap:10px}
+.doc-tags{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}
+.doc-tag{background:var(--ind-l);color:var(--ind);padding:1px 6px;border-radius:3px;font-size:9.5px;font-weight:700}
+.doc-acts{display:flex;gap:5px;flex-shrink:0}
+.dbtn{padding:4px 10px;border-radius:5px;border:1px solid var(--bd);background:var(--bw);font-size:10px;cursor:pointer;color:var(--tm);font-family:inherit}
+.dbtn:hover{border-color:var(--ind);color:var(--ind)}
+
+/* FB MODAL */
+.fb-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:2000;align-items:center;justify-content:center}
+.fb-overlay.on{display:flex}
+.fb-modal{background:var(--bw);border-radius:13px;padding:26px;width:420px;max-width:95vw;box-shadow:0 8px 32px rgba(0,0,0,.18)}
+.fb-modal-t{font-size:15px;font-weight:700;margin-bottom:6px}
+.fb-modal-s{font-size:12px;color:var(--tm);margin-bottom:14px;line-height:1.6}
+.fb-reasons{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:12px}
+.fb-r{padding:8px 10px;border-radius:6px;border:1px solid var(--bd);background:var(--bw);font-size:11.5px;cursor:pointer;text-align:left;color:var(--tx);font-family:inherit}
+.fb-r:hover,.fb-r.on{border-color:var(--red);background:var(--red-l);color:var(--red);font-weight:700}
+.fb-cin{width:100%;padding:8px 12px;border:1px solid var(--bd);border-radius:6px;font-size:12px;resize:none;outline:none;font-family:inherit;min-height:60px}
+.fb-mfoot{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
+.fb-cancel{padding:7px 18px;border-radius:6px;border:1px solid var(--bd);background:var(--bw);font-size:13px;cursor:pointer;color:var(--tm);font-family:inherit}
+.fb-submit{padding:7px 18px;border-radius:6px;border:none;background:var(--red);color:#fff;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit}
+.fb-submit:disabled{opacity:.4;cursor:not-allowed}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(10px);background:#1B1B2F;color:#fff;padding:9px 18px;border-radius:7px;font-size:12px;opacity:0;transition:all .25s;z-index:9999;pointer-events:none;white-space:nowrap}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+
+<div id="sb">
+  <div class="sb-logo">
+    <div class="sb-logo-ico">🧭</div>
+    <div><div class="sb-logo-t">NEXTHIRE AI</div><div class="sb-logo-s">株式会社派遣ネッツ専用</div></div>
+  </div>
+  <div class="nav on" onclick="goHome()">🏠 ホーム</div>
+  <div class="sb-div"></div>
+  <div class="sb-sec">フェーズ1 コア機能 <span class="sb-sec-badge">ご提案の核</span></div>
+  <div class="nav" data-ag="kokoku" onclick="openAgent('kokoku',this)">📝 求人原稿作成AI <span class="nav-badge key">KEY</span></div>
+  <div class="nav" data-ag="cpa" onclick="openAgent('cpa',this)">✉️ 応募者育成メールAI <span class="nav-badge key">KEY</span></div>
+  <div class="nav" data-ag="roi" onclick="openAgent('roi',this)">🎯 人材フィット分析AI <span class="nav-badge key">KEY</span></div>
+  <div class="sb-div"></div>
+  <div class="sb-sec">フェーズ2 選考プロセス強化</div>
+  <div class="nav" data-ag="media" onclick="openAgent('media',this)">📊 媒体・Indeed最適化AI</div>
+  <div class="nav" data-ag="scout" onclick="openAgent('scout',this)">📨 スカウト文面生成AI</div>
+  <div class="nav" data-ag="interview" onclick="openAgent('interview',this)">🗣️ 面接官支援AI</div>
+  <div class="nav" data-ag="chatbot" onclick="openAgent('chatbot',this)">🤖 応募者一次対応Bot</div>
+  <div class="sb-div"></div>
+  <div class="sb-sec">フェーズ3 法務・契約・定着</div>
+  <div class="nav" data-ag="compliance" onclick="openAgent('compliance',this)">⚖️ 求人票コンプラAI</div>
+  <div class="nav" data-ag="contract" onclick="openAgent('contract',this)">📄 契約書自動生成AI</div>
+  <div class="nav" data-ag="onboarding" onclick="openAgent('onboarding',this)">🌱 オンボーディングAI</div>
+  <div class="nav" data-ag="retention" onclick="openAgent('retention',this)">📉 定着予測モニタリング</div>
+  <div class="sb-div"></div>
+  <div class="sb-sec">フェーズ4 営業・分析支援</div>
+  <div class="nav" data-ag="proposal" onclick="openAgent('proposal',this)">🚀 提案書自動生成AI</div>
+  <div class="nav" data-ag="trend" onclick="openAgent('trend',this)">📈 求人トレンド分析</div>
+  <div class="sb-div"></div>
+  <div class="sb-sec">共通基盤</div>
+  <div class="nav" data-ag="naiyo" onclick="openAgent('naiyo',this)">💬 社内問い合わせRAG</div>
+  <div class="nav" data-ag="know" onclick="openAgent('know',this)">📁 ナレッジ管理</div>
+  <div class="sb-reset"><button class="sb-reset-btn" onclick="resetAll()">🔄 デモをリセット</button></div>
+  <div class="sb-foot">
+    <div class="av">山</div>
+    <div><div class="sb-fn">テスト太郎</div><div class="sb-fd">RA事業部 マネージャー</div></div>
+  </div>
+</div>
+
+<div id="main">
+  <div class="pg on" id="pg-home">
+    <div class="body">
+      <div class="welcome">
+        <div class="w-badge">🔒 AWS Bedrock × クラブネッツ</div>
+        <div class="w-title">NEXTHIRE AI — 採用支援統合型AIエージェント</div>
+        <div class="w-desc">株式会社派遣ネッツ様専用。求人原稿の作成から応募者育成、マッチング分析、契約書作成、営業提案まで、採用業務のプロセス全体をAIが一気通貫で支援します。まずは①〜③のコア機能からご覧ください。</div>
+        <div class="w-tags">
+          <span class="w-tag">🔐 AWS閉域環境</span>
+          <span class="w-tag">🔗 ATS/kintone連携想定</span>
+          <span class="w-tag">📋 Indeed代理店運用対応</span>
+          <span class="w-tag">🧩 全13エージェント搭載</span>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="stat-n">13</div><div class="stat-l">搭載AIエージェント数</div></div>
+        <div class="stat"><div class="stat-n">42%</div><div class="stat-l">原稿作成の工数削減（想定）</div></div>
+        <div class="stat"><div class="stat-n">+18pt</div><div class="stat-l">一次面接移行率の改善（想定）</div></div>
+        <div class="stat"><div class="stat-n">▲23%</div><div class="stat-l">採用単価(CPA)改善（想定）</div></div>
+        <div class="stat"><div class="stat-n">312</div><div class="stat-l">今月のAI生成タタキ件数</div></div>
+      </div>
+
+      <div class="phase-block">
+        <div class="phase-hd"><div class="phase-num" style="background:var(--ind)">1</div><div><div class="phase-t">コア機能 — ご提案の核</div><div class="phase-s">求人作成 → 応募者育成 → マッチング分析までの一気通貫フロー</div></div></div>
+        <div class="cards" id="cards-p1"></div>
+      </div>
+      <div class="phase-block">
+        <div class="phase-hd"><div class="phase-num" style="background:var(--teal)">2</div><div><div class="phase-t">選考プロセス強化</div><div class="phase-s">媒体最適化・スカウト・面接・一次対応を支援</div></div></div>
+        <div class="cards" id="cards-p2"></div>
+      </div>
+      <div class="phase-block">
+        <div class="phase-hd"><div class="phase-num" style="background:var(--amb)">3</div><div><div class="phase-t">法務・契約・定着支援</div><div class="phase-s">コンプライアンス、契約書、オンボーディング、離職予測</div></div></div>
+        <div class="cards" id="cards-p3"></div>
+      </div>
+      <div class="phase-block">
+        <div class="phase-hd"><div class="phase-num" style="background:var(--pur)">4</div><div><div class="phase-t">営業・分析支援 ＋ 共通基盤</div><div class="phase-s">新規提案、トレンド分析、社内RAG、ナレッジ管理</div></div></div>
+        <div class="cards" id="cards-p4"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pg" id="pg-agent">
+    <div class="ph">
+      <div><div class="ph-t" id="ag-title"></div><div class="ph-s" id="ag-sub"></div></div>
+      <span class="bdg" id="ag-badge"></span>
+    </div>
+    <div class="wb-body" id="ag-body"></div>
+  </div>
+</div>
+
+<div class="fb-overlay" id="fbOverlay">
+  <div class="fb-modal">
+    <div class="fb-modal-t">改善のためのフィードバック</div>
+    <div class="fb-modal-s">どのような点が問題でしたか？該当するものを選択してください（複数可）。</div>
+    <div class="fb-reasons" id="fbReasons">
+      <button class="fb-r" onclick="toggleReason(this)">事実と異なる内容が含まれる</button>
+      <button class="fb-r" onclick="toggleReason(this)">表現・トーンが合わない</button>
+      <button class="fb-r" onclick="toggleReason(this)">情報が不足している</button>
+      <button class="fb-r" onclick="toggleReason(this)">法令・規程に抵触する懸念</button>
+    </div>
+    <div class="fl">詳細コメント（任意）</div>
+    <textarea class="fb-cin" id="fbComment" placeholder="具体的に教えてください"></textarea>
+    <div class="fb-mfoot">
+      <button class="fb-cancel" onclick="closeFb()">キャンセル</button>
+      <button class="fb-submit" id="fbSubmitBtn" onclick="submitFb()">送信する</button>
+    </div>
+  </div>
+</div>
+<div id="toast"></div>
+
+<script>
+/* ================= AGENT CONFIG ================= */
+const COLORS = {
+  ind:{main:'#4F46E5',l:'#EEF0FF',badge:'bdg-i',card:'#EEF0FF',tone:'tone-i'},
+  cor:{main:'#FF6B4A',l:'#FFEDE8',badge:'bdg-c',card:'#FFEDE8',tone:'tone-c'},
+  teal:{main:'#0EA5A0',l:'#E6FBF9',badge:'bdg-t',card:'#E6FBF9',tone:'tone-t'},
+  amb:{main:'#F59E0B',l:'#FFF6E5',badge:'bdg-a',card:'#FFF6E5',tone:'tone-a'},
+  emr:{main:'#10B981',l:'#E7F9F1',badge:'bdg-e',card:'#E7F9F1',tone:'tone-e'},
+  pur:{main:'#9333EA',l:'#F5E8FE',badge:'bdg-p',card:'#F5E8FE',tone:'tone-p'},
+  red:{main:'#EF4444',l:'#FEECEC',badge:'bdg-c',card:'#FEECEC',tone:'tone-r'}
+};
+
+const AGENTS = {
+kokoku:{phase:1,color:'ind',icon:'📝',title:'① 求人原稿作成AI',sub:'過去の掲載実績＋要件入力から、文章・画像案タタキを自動生成',badge:'フェーズ1・KEY機能',
+  desc:'今までの媒体掲載記事（画像・文章）や媒体URLを取り込み、募集要件を入力するだけで求人原稿と画像案のタタキを自動生成します。',
+  fields:[
+    {label:'職種',type:'select',options:['営業職（法人向け）','事務・オフィスワーク','ITエンジニア','物流・軽作業','介護・福祉']},
+    {label:'雇用形態',type:'select',options:['人材派遣','正社員紹介','紹介予定派遣']},
+    {label:'ターゲット層',type:'text',default:'20代後半〜30代、未経験可、長期就業希望、車通勤OKエリア在住者'},
+    {label:'過去の掲載実績データ',type:'file',default:'✅ media_post_2026_03.pdf ／ ✅ indeed_history_50件.csv を取込み済み'},
+    {label:'訴求ポイント（自由記述）',type:'textarea',default:'駅近・車通勤可・私服OK・土日休み・友人紹介制度あり・研修充実'}
+  ],
+  result:[
+    {t:'card',icon:'💡',title:'見出し（キャッチコピー）案 3パターン',tone:'ind',body:'① 「未経験から始める法人営業。土日休み×車通勤OKで無理なく長期就業」\n② 「駅チカ・私服OK！20代活躍中の営業職、研修体制も充実」\n③ 【友人紹介キャンペーン中】安定して働ける法人営業のお仕事'},
+    {t:'card',icon:'📄',title:'本文ドラフト（Indeed掲載用）',tone:'ind',body:'＜お仕事内容＞\n既存クライアントへのルート営業がメイン。飛び込み営業はありません。新規開拓は会社からの紹介がベースなので未経験でも安心してスタートできます。\n\n＜こんな方におすすめ＞\n・人と話すことが好きな方\n・長期で安定して働きたい方\n・土日休みでプライベートも充実させたい方\n\n＜就業条件＞\n雇用形態：人材派遣（週5日・実働8h）\n勤務地：本文中で確定（クライアント先エリアより自動反映）\n給与：時給1,450円〜（経験・スキルにより優遇）\n\n＜職場の雰囲気＞\n20代〜30代のスタッフが中心で活躍中。私服勤務OKでアットホームな雰囲気です。'},
+    {t:'card',icon:'🎨',title:'アイキャッチ画像 生成プロンプト案',tone:'cor',body:'構図：オフィスで笑顔のスタッフ2名が名刺交換している様子（20代後半、私服ビジネスカジュアル）\n配色：企業カラーの青系＋差し色オレンジ\nテキストオーバーレイ：「未経験OK／車通勤可／土日休み」\n※実運用時は社内Stable Diffusion／DALL-E連携で自動生成予定'},
+    {t:'card',icon:'🔍',title:'差別化ポイントの自動抽出（過去データ比較）',tone:'teal',body:'過去に応募数が多かった求人（応募率上位10%）と比較すると、「車通勤可」「私服OK」「友人紹介制度」の訴求がCVRに強く寄与しています。今回の原稿ではこの3点を見出し・本文冒頭に優先配置しました。'}
+  ],
+  ref:'参照データ：過去の類似求人3件（法人営業・派遣）／media_post_2026_03.pdf'
+},
+cpa:{phase:1,color:'cor',icon:'✉️',title:'② 応募者育成メールAI（CPA向上）',sub:'応募者データ・適性検査結果から、興味喚起〜オファー面談誘導までのステップメールを自動生成',badge:'フェーズ1・KEY機能',
+  desc:'応募してきたユーザーの履歴書・職務経歴書・適性検査データを取り込み、相手に合わせたメール配信タタキを段階別に自動生成します。',
+  fields:[
+    {label:'対象求人',type:'select',options:['法人営業（人材派遣）','ITエンジニア（紹介予定派遣）','物流センタースタッフ（派遣）']},
+    {label:'応募者氏名（デモ用仮名）',type:'text',default:'田中 舞（仮名）'},
+    {label:'応募者プロフィール／適性検査サマリ',type:'textarea',default:'26歳・販売職3年経験。適性検査：対人折衝力High、ストレス耐性Middle、安定志向。職務経歴書より「チームでの目標達成」を重視する記述あり。'},
+    {label:'生成するステップ',type:'checkgroup',options:['① 興味喚起ステップメール','② 一次面接への誘導メール','③ 現場面談への誘導メール','④ 最終面接への誘導メール','⑤ オファー面談への誘導メール'],default:[0,1,2,3,4]}
+  ],
+  result:[
+    {t:'step',n:1,title:'① 興味喚起ステップメール（応募直後）',subj:'件名：【派遣ネッツ】田中様のご経験、まさに求めていた人材です',body:'田中様\n\nこの度はご応募いただき誠にありがとうございます。\n拝見した職務経歴書から、販売職で培われた「お客様との関係構築力」は、今回の法人営業のお仕事でも大きな強みになると感じました。\n特に「チームで目標を達成する」ことを大切にされている点、当社が支援する企業様の社風ともよく合うと思います。\nまずは15分ほど、お仕事の詳細や田中様のご希望をお伺いできればと思います。'},
+    {t:'step',n:2,title:'② 一次面接への誘導メール',subj:'件名：一次面接のご案内（オンライン15分・お気軽にどうぞ）',body:'田中様\n\nお電話でのご希望条件、承知いたしました。ご希望に近い法人営業のポジションで一次面接の調整が可能です。\n適性検査の結果からも対人折衝力の高さが数値に表れており、面接担当も田中様とお話しするのを楽しみにしています。\nオンライン15分・服装自由でご案内可能です。候補日程を3つほどいただけますでしょうか。'},
+    {t:'step',n:3,title:'③ 現場面談への誘導メール',subj:'件名：現場見学＋現場責任者との面談のご案内',body:'田中様\n\n一次面接、お疲れ様でした！ぜひ次のステップとして、実際の職場を見ていただく現場面談を設定させてください。\n雰囲気や一緒に働くメンバーを事前に知っていただくことで、入社後のギャップを減らせればと思います。\n現場責任者の鈴木も、販売職でのご経験をぜひ聞きたいと申しております。'},
+    {t:'step',n:4,title:'④ 最終面接への誘導メール',subj:'件名：最終面接のご案内（役員面談・約30分）',body:'田中様\n\n現場面談も好印象だったと伺っております。いよいよ最終面接となります。\nこれまでのご経歴と今回のポジションへの意欲について、あらためてお話しいただければと思います。\n緊張されるかと思いますが、これまでの選考同様、田中様らしさを大切にしていただければ大丈夫です。'},
+    {t:'step',n:5,title:'⑤ オファー面談への誘導メール',subj:'件名：【ご内定のご連絡】オファー面談を設定させてください',body:'田中様\n\nこの度は最終面接までお進みいただき、誠にありがとうございました。\n選考の結果、田中様にご活躍いただきたいという結論に至りましたので、正式にオファーをお伝えするお時間をいただけますでしょうか。\n条件面の詳細や入社後のフォロー体制についても、あわせてご説明させてください。'}
+  ],
+  ref:'参照データ：応募者の履歴書／職務経歴書／適性検査結果、過去の内定承諾者メール文面パターン'
+},
+roi:{phase:1,color:'teal',icon:'🎯',title:'③ 人材フィット分析AI（採用ROI向上）',sub:'既存社員・退職者データとの比較から配属適性とキャリアパスを予測',badge:'フェーズ1・KEY機能',
+  desc:'応募者の履歴書・適性検査データを、これまで採用した人材データ・タレントマネジメントデータ・組織図と照合し、配属適性とキャリアパスを予測します。',
+  fields:[
+    {label:'対象応募者',type:'select',options:['田中 舞（法人営業応募・最終選考中）','佐々木 健太（ITエンジニア応募・一次選考中）']},
+    {label:'連携データ',type:'file',default:'✅ 過去採用者データ(3年分) ✅ タレントマネジメントシステム ✅ 組織図・役割データ を連携済み'},
+    {label:'比較対象範囲',type:'select',options:['全社（現社員＋退職者＋過去応募者）','配属候補部署のみ','過去1年の採用データのみ']}
+  ],
+  result:[
+    {t:'card',icon:'🧬',title:'既存人材クラスタとの類似度分析',tone:'teal',body:'田中様の適性検査・経歴データを既存データベースと照合した結果、以下の人材層に近い傾向が見られます。'},
+    {t:'bar',title:'類似人材クラスタ',bars:[
+      {label:'法人営業・定着3年以上層',val:82,color:'#0EA5A0'},
+      {label:'現メンバー：営業2課 佐藤主任タイプ',val:74,color:'#4F46E5'},
+      {label:'早期離職層（1年未満）',val:18,color:'#EF4444'}
+    ]},
+    {t:'table',title:'配属適性スコア（部署別）',head:['部署／チーム','適合度','理由'],rows:[
+      ['営業2課（法人ルート営業）','◎ 91%','対人折衝力・安定志向が営業2課の高定着メンバーと近似'],
+      ['営業1課（新規開拓）','△ 54%','新規開拓は成果プレッシャー耐性がやや不足する可能性'],
+      ['カスタマーサクセス課','○ 76%','関係構築志向が高く、既存顧客フォロー業務に好適']
+    ]},
+    {t:'card',icon:'📈',title:'キャリアパス予測',tone:'ind',isTimeline:true,timeline:[
+      {y:'入社〜1年',t:'営業2課 ルート営業担当',s:'既存クライアント担当としてOJT。定着率の高い配属パターンに合致。'},
+      {y:'2〜3年目',t:'主任候補（後輩指導含む）',s:'対人折衝力の高さから後輩育成ロールへの適性が高いと予測。'},
+      {y:'4年目以降',t:'営業チームリーダー／カスタマーサクセス責任者',s:'安定志向×関係構築力を活かし、マネジメント or CS責任者への分岐が想定される。'}
+    ]},
+    {t:'card',icon:'⚠️',title:'採用ROI観点の注記',tone:'amb',body:'早期離職層との類似度は18%と低く、定着リスクは軽度と判定されます。想定就業年数3.2年、想定生涯貢献粗利は同ポジション平均比+14%と試算されます（過去データからの概算）。'}
+  ],
+  ref:'参照データ：過去採用者データ／適性検査結果／タレントマネジメントシステム／組織図'
+},
+media:{phase:2,color:'teal',icon:'📊',title:'④ 媒体・Indeed出稿最適化AI',sub:'過去の出稿実績から媒体別CPAを比較し、最適な予算配分を提案',badge:'フェーズ2',
+  desc:'Indeed含む各媒体の過去出稿実績（CPA・CVR）を取り込み、職種・エリア別の最適な媒体選定と入札配分をシミュレーションします。',
+  fields:[
+    {label:'募集職種',type:'select',options:['法人営業（人材派遣）','物流・軽作業','介護福祉','ITエンジニア']},
+    {label:'エリア',type:'text',default:'東京都・神奈川県（首都圏エリア）'},
+    {label:'月間予算',type:'text',default:'500,000円'}
+  ],
+  result:[
+    {t:'table',title:'媒体別CPA実績比較（過去6ヶ月・同職種）',head:['媒体','平均CPA','応募数','傾向'],rows:[
+      ['Indeed（スポンサー広告）','¥18,200','62件','単価やや高だが母数最大'],
+      ['Indeed（オーガニック最適化）','¥6,400','24件','原稿改善余地大・費用対効果◎'],
+      ['求人ボックス','¥21,000','15件','エリア特化職種で強み'],
+      ['自社採用サイト経由','¥3,100','9件','指名検索中心・追加投資余地小']
+    ]},
+    {t:'bar',title:'推奨予算配分案（月50万円想定）',bars:[
+      {label:'Indeedオーガニック改善',val:40,color:'#0EA5A0'},
+      {label:'Indeedスポンサー',val:35,color:'#4F46E5'},
+      {label:'求人ボックス',val:15,color:'#F59E0B'},
+      {label:'自社サイト強化',val:10,color:'#FF6B4A'}
+    ]},
+    {t:'card',icon:'💡',title:'インサイト',tone:'teal',body:'Indeedオーガニック経由のCPAが最も低いため、まずは①の原稿改善（求人原稿作成AI併用）による自然応募の底上げを優先し、スポンサー広告は応募が不足する期間のみ限定投入することを推奨します。'}
+  ],
+  ref:'参照データ：過去6ヶ月分の媒体別出稿実績・応募実績'
+},
+scout:{phase:2,color:'teal',icon:'📨',title:'⑤ スカウト文面生成AI',sub:'候補者レジュメからパーソナライズされたスカウト文を自動生成',badge:'フェーズ2',
+  desc:'人材データベース上の候補者レジュメを解析し、開封率・返信率の高いパーソナライズされたスカウト文面を複数パターン生成します。',
+  fields:[
+    {label:'候補者経歴サマリ',type:'textarea',default:'32歳・物流倉庫の現場リーダー経験5年。フォークリフト免許保有。チームマネジメント経験あり、転職活動開始1週間以内。'},
+    {label:'スカウト目的',type:'select',options:['物流センター 現場リーダー候補','倉庫管理システム導入プロジェクトメンバー']}
+  ],
+  result:[
+    {t:'card',icon:'📩',title:'パターンA：丁寧・信頼重視',tone:'ind',body:'件名：現場リーダーのご経験を活かせるポジションのご案内\n\n〇〇様のご経歴を拝見し、5年間の現場リーダーとしてのマネジメント経験が、当社がご支援する物流センターの新体制立ち上げに大きく貢献いただけると感じ、ご連絡いたしました。'},
+    {t:'card',icon:'⚡',title:'パターンB：カジュアル・スピード重視',tone:'cor',body:'件名：フォークリフト免許＋現場リーダー経験、まさに探していた人材です！\n\n倉庫でのリーダー経験がある方、今すごく求められています。まずは15分だけお話しできませんか？条件面もその場でざっくりお伝えできます。'},
+    {t:'card',icon:'📊',title:'パターンC：データ訴求重視',tone:'teal',body:'件名：同条件の方の平均年収は前職比+8%という実績があります\n\n現場リーダー経験・フォークリフト免許をお持ちの方の転職支援実績として、前職比で平均年収+8%という結果が出ています。〇〇様のご経歴なら好条件でのご提案が可能です。'}
+  ],
+  ref:'参照データ：候補者レジュメ、過去スカウト送信の開封率・返信率データ'
+},
+interview:{phase:2,color:'teal',icon:'🗣️',title:'⑥ 面接官支援・評価標準化AI',sub:'求人要件と職務経歴書から構造化面接質問と評価シートを自動生成',badge:'フェーズ2',
+  desc:'JDと職務経歴書から構造化面接の質問リストを自動生成し、面接官ごとの評価のブレを抑える標準評価シートを提供します。',
+  fields:[
+    {label:'求人',type:'select',options:['法人営業（人材派遣）','ITエンジニア（紹介予定派遣）']},
+    {label:'応募者職務経歴サマリ',type:'textarea',default:'販売職3年。個人目標達成率は平均110%。後輩指導の経験あり。'}
+  ],
+  result:[
+    {t:'table',title:'構造化面接 質問リスト',head:['観点','質問例','深掘りポイント'],rows:[
+      ['対人折衝力','お客様との関係構築で工夫したエピソードは？','困難な顧客への対応方法を具体的に確認'],
+      ['目標達成志向','個人目標110%達成の要因は？','再現性のある行動か、環境要因かを切り分け'],
+      ['チーム適性','後輩指導で意識していたことは？','マネジメント適性・将来のリーダー候補か確認'],
+      ['ストレス耐性','ノルマ未達時のご自身の対処法は？','適性検査結果（Middle）との整合性を確認']
+    ]},
+    {t:'card',icon:'📋',title:'評価シート雛形（自動生成）',tone:'ind',body:'① 対人折衝力（5段階） ② 目標達成志向（5段階） ③ チーム適性（5段階） ④ ストレス耐性（5段階） ⑤ 総合所見（自由記述）\n※各面接官の評価を自動集計し、評価者間のブレをダッシュボードで可視化します。'}
+  ],
+  ref:'参照データ：求人JD、応募者職務経歴書、過去面接評価ログ'
+},
+chatbot:{phase:2,color:'cor',icon:'🤖',isChat:true,title:'⑦ 応募者一次対応チャットボット',sub:'選考状況確認・日程調整・FAQ対応をAIが一次対応',badge:'フェーズ2',
+  desc:'応募者からのよくある質問にAIが一次対応し、コーディネーターの対応工数を削減します。',
+  suggestions:['選考状況を確認したい','面接日程を変更したい','必要書類を知りたい','給与や待遇について質問したい'],
+  answers:{
+    '選考状況を確認したい':'ご応募ありがとうございます。現在のご状況を確認したところ、書類選考は通過されており、一次面接の日程調整中です。担当コーディネーターより2営業日以内にご連絡いたします。',
+    '面接日程を変更したい':'かしこまりました。面接日程の変更、承ります。ご都合の良い候補日を3つほど教えていただけますでしょうか？調整でき次第、担当より折り返しご連絡いたします。',
+    '必要書類を知りたい':'一次面接時に必要な書類は「履歴書（写真貼付）」「職務経歴書」の2点です。当日はお持ちいただくか、事前にメールでお送りいただいても問題ございません。',
+    '給与や待遇について質問したい':'今回のポジションは時給1,450円〜（経験・スキルにより優遇）、交通費規定支給、社会保険完備です。詳細な条件は現場面談時に担当より詳しくご説明いたします。'
+  },
+  fallback:'ご質問ありがとうございます。担当コーディネーターにお繋ぎして詳しくご案内いたします。1営業日以内にご連絡いたしますので、少々お待ちください。'
+},
+compliance:{phase:3,color:'amb',icon:'⚖️',title:'⑧ 求人票コンプライアンスチェックAI',sub:'職業安定法・均等法・労働者派遣法に基づくNG表現を自動検出',badge:'フェーズ3',
+  desc:'求人原稿を職業安定法・男女雇用機会均等法・労働者派遣法の観点でチェックし、リスク表現と修正案を提示します。',
+  fields:[
+    {label:'チェック対象の求人原稿',type:'textarea',default:'未経験者歓迎（35歳までの方）！アットホームな職場で、明るく元気な女性スタッフ募集中です。長期勤務できる方を求めます。'}
+  ],
+  result:[
+    {t:'card',icon:'🔴',title:'年齢制限の記載（職業安定法・雇用対策法 違反リスク）',tone:'red',body:'「35歳までの方」という年齢制限の記載は、雇用対策法上の例外事由に該当しない限り原則禁止です。\n【修正案】「未経験者歓迎！年齢不問」に変更してください。'},
+    {t:'card',icon:'🔴',title:'性別を限定する表現（男女雇用機会均等法 違反リスク）',tone:'red',body:'「女性スタッフ募集」という表現は性別を限定する募集にあたり、原則禁止です。\n【修正案】「明るく元気なスタッフ募集中」に変更してください。'},
+    {t:'card',icon:'🟡',title:'あいまいな表現（要確認）',tone:'amb',body:'「アットホームな職場」はイメージ表現として問題ありませんが、実態と乖離があると入社後のミスマッチ・クレームの原因になります。実際の社風データと整合しているかの確認を推奨します。'},
+    {t:'card',icon:'🟢',title:'問題なし',tone:'emr',body:'「長期勤務できる方を求めます」の表現は法令上問題ありません。'}
+  ],
+  ref:'参照法令：職業安定法、雇用対策法、男女雇用機会均等法、労働者派遣法'
+},
+contract:{phase:3,color:'amb',icon:'📄',title:'⑨ 派遣契約書・就業条件明示書 自動生成AI',sub:'派遣先条件から契約書・就業条件明示書ドラフトを自動生成、抵触日も自動管理',badge:'フェーズ3',
+  desc:'派遣先企業の条件を入力するだけで、個別契約書・就業条件明示書のドラフトを自動生成し、抵触日や36協定の抵触リスクを自動チェックします。',
+  fields:[
+    {label:'派遣先企業名',type:'text',default:'株式会社アルファ物流'},
+    {label:'業務内容',type:'text',default:'倉庫内での検品・仕分け作業'},
+    {label:'契約期間',type:'text',default:'2026年8月1日〜2027年1月31日（6ヶ月）'},
+    {label:'派遣料金／時給',type:'text',default:'派遣料金：時給2,100円／賃金：時給1,500円'}
+  ],
+  result:[
+    {t:'card',icon:'📄',title:'個別契約書ドラフト（抜粋）',tone:'ind',body:'第1条（業務内容）甲は乙に対し、倉庫内での検品・仕分け作業を委託する。\n第2条（契約期間）2026年8月1日から2027年1月31日までとする。\n第3条（派遣料金）時給2,100円（税別）とし、毎月末日締め翌月末払いとする。\n第4条（就業場所）株式会社アルファ物流 〇〇物流センター'},
+    {t:'card',icon:'🔴',title:'抵触日アラート',tone:'red',body:'当該就業場所（組織単位）の事業所抵触日は 2027年3月31日 です。今回の契約満了日（2027年1月31日）は抵触日内ですが、更新した場合は抵触日を超過する可能性があります。更新時は必ず本アラートをご確認ください。'},
+    {t:'card',icon:'🟡',title:'36協定確認事項',tone:'amb',body:'派遣先の36協定における特別条項の有無が未確認です。繁忙期の残業が想定される場合は、派遣先の36協定内容の確認を契約締結前に行ってください。'}
+  ],
+  ref:'参照データ：派遣先ヒアリングシート、労働者派遣法、抵触日管理台帳',
+  needsApproval:true,
+  approvalLabel:'課長承認へ回付'
+},
+onboarding:{phase:3,color:'amb',icon:'🌱',title:'⑩ 内定辞退防止・オンボーディングAI',sub:'内定〜入社までの温度感に応じたフォロー施策を自動生成',badge:'フェーズ3',
+  desc:'内定者の温度感に応じてフォローメールのステップと、入社前学習（eラーニング）プランを自動生成し、内定辞退を防止します。',
+  fields:[
+    {label:'内定者氏名（デモ用仮名）',type:'text',default:'鈴木 大輝（仮名）'},
+    {label:'入社予定日',type:'text',default:'2026年9月1日'},
+    {label:'内定承諾後の温度感',type:'select',options:['高い（積極的に質問・連絡あり）','中（反応は普通）','低い（連絡が遅い・他社検討中の可能性）']}
+  ],
+  result:[
+    {t:'step',n:1,title:'内定通知直後フォロー',subj:'件名：ご内定おめでとうございます！入社までの流れのご案内',body:'この度はご内定誠におめでとうございます。入社日まで約2ヶ月ございますので、不安な点があればいつでもご連絡ください。まずは簡単な入社前アンケートにご協力いただけますと幸いです。'},
+    {t:'step',n:2,title:'入社1ヶ月前フォロー（温度感「低」向け強化施策）',subj:'件名：入社前に一度、職場見学にいらっしゃいませんか？',body:'ご連絡が滞っており少し心配しておりました。入社後のイメージを持っていただけるよう、正式配属前に職場見学の機会をご用意できます。ご都合いかがでしょうか。'},
+    {t:'step',n:3,title:'入社1週間前フォロー',subj:'件名：初日の持ち物・服装のご案内',body:'いよいよ来週から新しい環境でのスタートですね。初日の集合時間・持ち物・服装について改めてご案内いたします。何かご不安な点があれば遠慮なくお知らせください。'},
+    {t:'card',icon:'📚',title:'入社前eラーニング推奨プラン',tone:'teal',body:'「ビジネスマナー基礎」「タイムマネジメント」の2講座を入社2週間前より配信することを推奨します（アドバe講座相当の資産を活用）。'}
+  ],
+  ref:'参照データ：内定者アンケート、過去の内定辞退者ログ、eラーニングコンテンツ一覧'
+},
+retention:{phase:3,color:'amb',icon:'📉',title:'⑪ 離職・定着予測モニタリングAI',sub:'就業後のデータから早期離職リスクをスコアリングし早期アラート',badge:'フェーズ3',
+  desc:'③人材フィット分析AIと連動し、就業後の評価・勤怠データから早期離職リスクをスコアリングして担当コーディネーターに通知します。',
+  fields:[
+    {label:'モニタリング対象',type:'select',options:['全就業者（今月アラート対象のみ表示）','特定クライアント：株式会社アルファ物流']}
+  ],
+  result:[
+    {t:'table',title:'離職リスクアラート一覧',head:['氏名（仮名）','就業先','リスクスコア','主な要因'],rows:[
+      ['佐藤 healthy（仮名）','株式会社アルファ物流','🔴 82（高）','出勤率低下（直近2週間で3回遅刻）、上長との1on1未実施'],
+      ['田中 舞（仮名）','株式会社ベータ商事','🟢 12（低）','出勤率安定、直近アンケート満足度4.5/5'],
+      ['高橋 誠（仮名）','株式会社ガンマ製作所','🟡 45（中）','残業時間が急増、有給消化率が低下傾向']
+    ]},
+    {t:'card',icon:'💡',title:'推奨アクション（佐藤様・高リスク）',tone:'red',body:'早期の1on1面談実施を推奨します。過去データでは、リスクスコア70以上の就業者に対して2週間以内に面談を実施した場合、離職率が58%低下しています。'}
+  ],
+  ref:'参照データ：勤怠データ、満足度アンケート、タレントマネジメントシステム'
+},
+proposal:{phase:4,color:'pur',icon:'🚀',title:'⑫ クライアント向け提案書自動生成AI',sub:'業界動向・競合分析を踏まえた新規受託提案書ドラフトを生成',badge:'フェーズ4',
+  desc:'新規開拓時に、業界・職種の採用トレンドや競合求人分析を踏まえた採用戦略提案書のドラフトを自動生成します。',
+  fields:[
+    {label:'提案先クライアント企業名',type:'text',default:'株式会社デルタ製造（仮）'},
+    {label:'業界',type:'select',options:['製造業','物流・倉庫','小売・販売','医療・介護']},
+    {label:'ヒアリング内容（自由記述）',type:'textarea',default:'工場ラインスタッフの採用に苦戦。求人を出しても応募が集まらず、定着率にも課題を感じている。'}
+  ],
+  result:[
+    {t:'card',icon:'📊',title:'現状課題の整理',tone:'pur',body:'製造業の求人倍率は全国平均2.8倍と高止まりしており、単純な求人掲載だけでは応募確保が困難な市況です。デルタ製造様の場合、求人原稿の訴求力不足と、応募後のフォロー体制の弱さが応募・定着両面の課題と推察されます。'},
+    {t:'card',icon:'✅',title:'ご提案内容',tone:'ind',body:'① 求人原稿作成AIによる訴求力の高い原稿への刷新\n② 応募者育成メールAIによる離脱防止（内定承諾率の向上）\n③ 人材フィット分析AIによる定着率の高い人材の見極め\nの3点をパッケージでご提案します。'},
+    {t:'table',title:'導入効果シミュレーション',head:['指標','現状','導入後（想定）'],rows:[
+      ['月間応募数','8件','14件（+75%）'],
+      ['内定承諾率','52%','68%'],
+      ['入社半年定着率','61%','79%']
+    ]},
+    {t:'card',icon:'💰',title:'費用感・体制',tone:'teal',body:'月額基本料＋成功報酬型プランを想定。専任コーディネーター1名体制でのご支援を提案します。詳細見積もりは別紙にてご案内します。'}
+  ],
+  ref:'参照データ：業界求人動向データ、競合求人分析、過去の類似業界導入実績'
+},
+trend:{phase:4,color:'pur',icon:'📈',title:'⑬ 求人トレンド・競合分析ダッシュボード',sub:'給与相場・求人数推移・競合訴求ワードを可視化',badge:'フェーズ4',
+  desc:'蓄積された求人データから、給与相場や求人数の推移、競合他社の訴求ポイントを可視化します。',
+  fields:[
+    {label:'分析対象職種',type:'select',options:['法人営業','物流・軽作業','ITエンジニア','介護福祉']},
+    {label:'対象エリア',type:'text',default:'東京都・神奈川県'}
+  ],
+  result:[
+    {t:'bar',title:'給与相場推移（時給・過去6ヶ月）',bars:[
+      {label:'2026年2月',val:62,color:'#9333EA'},
+      {label:'2026年3月',val:65,color:'#9333EA'},
+      {label:'2026年4月',val:68,color:'#9333EA'},
+      {label:'2026年5月',val:71,color:'#9333EA'},
+      {label:'2026年6月',val:75,color:'#9333EA'},
+      {label:'2026年7月',val:78,color:'#9333EA'}
+    ]},
+    {t:'table',title:'競合他社 訴求ワードランキング',head:['順位','訴求ワード','出現率'],rows:[
+      ['1位','「未経験歓迎」','78%'],
+      ['2位','「日払い・週払いOK」','61%'],
+      ['3位','「車通勤OK」','54%'],
+      ['4位','「友人紹介制度」','32%']
+    ]},
+    {t:'card',icon:'💡',title:'インサイト',tone:'pur',body:'「日払い・週払いOK」の訴求率が競合上位ですが、自社求人では未対応の求人が多い状況です。制度導入により応募率改善が見込めます。給与相場は6ヶ月で+26%上昇しており、時給改定の検討が必要な水準です。'}
+  ],
+  ref:'参照データ：自社蓄積求人データ、競合公開求人（媒体クロール想定）'
+},
+naiyo:{phase:0,color:'ind',icon:'💬',isChat:true,title:'社内問い合わせRAG',sub:'労働関連法規・社内規定・ATS操作に関する質問にAIが即回答',badge:'共通基盤',
+  desc:'',
+  suggestions:['派遣の抵触日ルールを教えて','ATSへの候補者登録手順は？','有給休暇の付与ルールは？','紹介予定派遣の直接雇用への切替条件は？'],
+  answers:{
+    '派遣の抵触日ルールを教えて':'派遣の抵触日には「事業所単位」と「個人単位」の2種類があります。事業所単位は原則3年が上限で、過半数労働組合等の意見聴取により延長可能です。個人単位は同一組織単位（課など）での就業が3年が上限です。詳細は社内規定「派遣抵触日管理マニュアルv3.2」をご参照ください。',
+    'ATSへの候補者登録手順は？':'ATS（採用管理システム）への登録手順は、①候補者情報入力 → ②レジュメPDFアップロード → ③選考ステータス設定 → ④担当コーディネーターへの自動通知、の順番です。詳細画面は「ATS操作マニュアル」を参照してください。',
+    '有給休暇の付与ルールは？':'派遣スタッフの有給休暇は、派遣元（当社）での雇入れ日から6ヶ月継続勤務し、全労働日の8割以上出勤した場合に10日付与されます。以降は勤続年数に応じて加算されます。',
+    '紹介予定派遣の直接雇用への切替条件は？':'紹介予定派遣は派遣期間（最長6ヶ月）終了後、派遣先・本人双方の合意により直接雇用への切替が可能です。切替にあたっては事前に労働条件（給与・雇用形態）のすり合わせが必要です。'
+  },
+  fallback:'ご質問について、社内規定データベースを検索しましたが完全に一致する内容が見つかりませんでした。総務課へ直接お問い合わせいただくか、キーワードを変えて再度ご質問ください。'
+},
+know:{phase:0,color:'ind',icon:'📁',isKnow:true,title:'ナレッジ管理',sub:'各AIエージェントが参照するデータの取込状況を管理',badge:'共通基盤',desc:''}
+};
+
+/* ================= RENDER ================= */
+let currentAgent=null;
+const goodMap={}, badMap={}, approvedMap={};
+
+function goHome(){
+  document.querySelectorAll('.pg').forEach(p=>p.classList.remove('on'));
+  document.getElementById('pg-home').classList.add('on');
+  document.querySelectorAll('.nav').forEach(n=>n.classList.remove('on'));
+  document.querySelector('.nav').classList.add('on');
+}
+
+function cardHTML(id,ag){
+  const c=COLORS[ag.color];
+  return `<div class="card" onclick="openAgent('${id}')">
+    <div class="card-ico" style="background:${c.l};color:${c.main}">${ag.icon}</div>
+    <div class="card-t">${ag.title}</div>
+    <div class="card-d">${ag.sub}</div>
+    <button class="card-btn" style="background:${c.main}">試す →</button>
+  </div>`;
+}
+function buildHomeCards(){
+  const groups={1:'cards-p1',2:'cards-p2',3:'cards-p3'};
+  ['cards-p1','cards-p2','cards-p3','cards-p4'].forEach(g=>document.getElementById(g).innerHTML='');
+  Object.keys(AGENTS).forEach(id=>{
+    const ag=AGENTS[id];
+    let target;
+    if(ag.phase===1)target='cards-p1';
+    else if(ag.phase===2)target='cards-p2';
+    else if(ag.phase===3)target='cards-p3';
+    else target='cards-p4';
+    document.getElementById(target).insertAdjacentHTML('beforeend',cardHTML(id,ag));
+  });
+}
+buildHomeCards();
+
+function openAgent(id,navEl){
+  currentAgent=id;
+  const ag=AGENTS[id];
+  const c=COLORS[ag.color];
+  document.querySelectorAll('.pg').forEach(p=>p.classList.remove('on'));
+  document.getElementById('pg-agent').classList.add('on');
+  document.querySelectorAll('.nav').forEach(n=>n.classList.remove('on'));
+  if(navEl){navEl.classList.add('on');}else{
+    const el=document.querySelector(`.nav[data-ag="${id}"]`);if(el)el.classList.add('on');
+  }
+  document.getElementById('ag-title').textContent=ag.title;
+  document.getElementById('ag-sub').textContent=ag.sub;
+  const bdgEl=document.getElementById('ag-badge');
+  bdgEl.textContent=ag.badge;bdgEl.className='bdg '+c.badge;
+
+  const body=document.getElementById('ag-body');
+  if(ag.isChat){ body.innerHTML=renderChat(id,ag); return; }
+  if(ag.isKnow){ body.innerHTML=renderKnow(); return; }
+  body.innerHTML=renderWorkbench(id,ag);
+}
+
+function renderWorkbench(id,ag){
+  const c=COLORS[ag.color];
+  let fields='';
+  ag.fields.forEach((f,i)=>{
+    fields+=`<div class="fg"><div class="fl">${f.label}${f.type!=='file'?' <span class="req">*</span>':''}</div>`;
+    if(f.type==='select'){
+      fields+=`<select class="fs">${f.options.map(o=>`<option>${o}</option>`).join('')}</select>`;
+    }else if(f.type==='textarea'){
+      fields+=`<textarea class="fta">${f.default||''}</textarea>`;
+    }else if(f.type==='file'){
+      fields+=`<div style="font-size:11px;color:var(--tm);background:var(--bg);border:1px dashed var(--bd);border-radius:7px;padding:9px 11px;">${f.default}</div>`;
+    }else if(f.type==='checkgroup'){
+      fields+=f.options.map((o,oi)=>`<label class="chk-row"><input type="checkbox" ${f.default&&f.default.includes(oi)?'checked':''}>${o}</label>`).join('');
+    }else{
+      fields+=`<input class="fi" type="text" value="${f.default||''}">`;
+    }
+    fields+=`</div>`;
+  });
+  return `<div class="wb-layout">
+    <div class="panel">
+      <div class="panel-hd" style="background:${c.main}"><div class="panel-ico">${ag.icon}</div><div><div class="panel-t">入力情報</div><div class="panel-s">${ag.desc}</div></div></div>
+      <div class="panel-bd">${fields}
+        <button class="gen-btn" style="background:${c.main}" onclick="runGenerate('${id}')">✨ AIで生成する</button>
+        <div class="gen-note">🔒 入力データはAWS Bedrock閉域環境内でのみ処理されます</div>
+      </div>
+    </div>
+    <div class="result-panel" id="res-panel">
+      <div class="result-hd"><div class="result-t">生成結果</div></div>
+      <div class="result-bd" id="res-body">
+        <div class="r-empty"><div class="r-empty-ico">${ag.icon}</div><div class="r-empty-t">まだ生成されていません</div><div class="r-empty-s">左側の入力内容を確認し「AIで生成する」を押すとタタキ案が表示されます</div></div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function runGenerate(id){
+  const ag=AGENTS[id];
+  const c=COLORS[ag.color];
+  const resBody=document.getElementById('res-body');
+  const steps=['入力内容を解析中...','関連データ・過去実績を参照中...','タタキ案を生成中...','最終チェック中...'];
+  let s=0;
+  resBody.innerHTML=`<div class="spin-wrap"><div class="spin" style="border-top-color:${c.main}"></div><div class="step-list" id="genSteps">${steps.map((t,i)=>`<div id="gs${i}">${t}</div>`).join('')}</div></div>`;
+  const iv=setInterval(()=>{
+    if(s>0)document.getElementById('gs'+(s-1)).classList.remove('on');
+    if(s<steps.length){document.getElementById('gs'+s).classList.add('on');s++;}
+    else{clearInterval(iv);renderResult(id);}
+  },550);
+}
+
+function renderResult(id){
+  const ag=AGENTS[id];
+  const c=COLORS[ag.color];
+  let html=`<div class="result-hd" style="margin:-18px -18px 14px;padding:11px 18px;background:${c.l}"><div class="result-t" style="color:${c.main}">✅ 生成が完了しました</div>
+    <div class="result-acts"><button class="rbtn" onclick="toast('コピーしました')">📋 コピー</button><button class="rbtn" onclick="toast('Wordファイルを出力しました')">⬇ Word出力</button><button class="rbtn" onclick="runGenerate('${id}')">🔄 再生成</button></div></div>`;
+
+  ag.result.forEach(b=>{
+    if(b.t==='card'){
+      const tone=COLORS[b.tone]?COLORS[b.tone].tone:'tone-i';
+      if(b.isTimeline){
+        html+=`<div class="res-card ${tone}"><div class="res-card-hd">${b.icon} ${b.title}</div><div class="timeline">`;
+        b.timeline.forEach(tl=>{html+=`<div class="tl-item"><div class="tl-y">${tl.y}</div><div class="tl-t">${tl.t}</div><div class="tl-s">${tl.s}</div></div>`;});
+        html+=`</div></div>`;
+      }else{
+        html+=`<div class="res-card ${tone}"><div class="res-card-hd">${b.icon} ${b.title}</div><div class="res-card-bd">${b.body}</div></div>`;
+      }
+    }else if(b.t==='step'){
+      html+=`<div class="step-card" data-n="${b.n}"><div class="step-hd"><div class="step-title">${b.title}</div></div><div class="step-subj">${b.subj}</div><div class="step-body">${b.body}</div></div>`;
+    }else if(b.t==='table'){
+      html+=`<div class="res-card tone-i"><div class="res-card-hd">📋 ${b.title}</div><table class="res-table"><thead><tr>${b.head.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${b.rows.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+    }else if(b.t==='bar'){
+      html+=`<div class="res-card tone-i"><div class="res-card-hd">📊 ${b.title}</div>`;
+      b.bars.forEach(bar=>{html+=`<div class="bar-row"><div class="bar-lbl">${bar.label}</div><div class="bar-track"><div class="bar-fill" style="width:${bar.val}%;background:${bar.color}"></div></div><div class="bar-val">${bar.val}</div></div>`;});
+      html+=`</div>`;
+    }
+  });
+
+  if(ag.ref){html+=`<div class="res-ref" style="margin-top:2px">📎 ${ag.ref}</div>`;}
+
+  if(ag.needsApproval){
+    html+=`<div class="appr-box"><div class="appr-hd"><span>📝 承認フロー</span><span id="apprStatus" style="font-size:10px;background:rgba(255,255,255,.18);padding:2px 8px;border-radius:5px">承認待ち</span></div>
+    <div class="appr-bd">この契約書ドラフトを課長承認へ回付します。承認後、正式な契約書として出力可能になります。
+    <div class="appr-btns"><button class="abtn ok" onclick="doApprove('${id}')">✅ 承認する（デモ：課長権限）</button><button class="abtn ng" onclick="toast('差し戻しました')">↩ 差し戻す</button></div>
+    <div class="appr-result ok" id="apprResult">✅ 承認されました。正式な契約書PDFの発行が可能です。</div>
+    </div></div>`;
+  }
+
+  html+=`<div class="fb-wrap"><span class="fb-lbl">この生成結果は役に立ちましたか？</span>
+    <button class="fb-btn good" id="fbGood-${id}" onclick="markGood('${id}')">👍 役立った</button>
+    <button class="fb-btn bad" id="fbBad-${id}" onclick="openFb('${id}')">👎 改善が必要</button></div>`;
+
+  document.getElementById('res-body').innerHTML=html;
+}
+
+function doApprove(id){
+  document.getElementById('apprStatus').textContent='承認済み';
+  document.getElementById('apprResult').classList.add('show');
+  toast('承認しました');
+}
+
+function markGood(id){
+  goodMap[id]=true;
+  const el=document.getElementById('fbGood-'+id);
+  if(el)el.classList.add('on');
+  const bad=document.getElementById('fbBad-'+id);
+  if(bad)bad.classList.remove('on');
+  toast('フィードバックありがとうございます');
+}
+let fbTargetId=null, fbReasons=[];
+function openFb(id){fbTargetId=id;fbReasons=[];document.querySelectorAll('.fb-r').forEach(r=>r.classList.remove('on'));document.getElementById('fbComment').value='';document.getElementById('fbOverlay').classList.add('on');}
+function closeFb(){document.getElementById('fbOverlay').classList.remove('on');}
+function toggleReason(el){el.classList.toggle('on');const t=el.textContent;const i=fbReasons.indexOf(t);if(i>-1)fbReasons.splice(i,1);else fbReasons.push(t);}
+function submitFb(){
+  const id=fbTargetId;
+  const el=document.getElementById('fbBad-'+id);
+  if(el)el.classList.add('on');
+  const good=document.getElementById('fbGood-'+id);
+  if(good)good.classList.remove('on');
+  closeFb();
+  toast('フィードバックを送信しました。ナレッジ改善に反映します');
+}
+
+/* CHAT ENGINE */
+function renderChat(id,ag){
+  return `<div class="chat-wrap" style="height:100%">
+    <div class="chat-msgs" id="cm-${id}">
+      <div class="cwel"><div class="cwel-ico">${ag.icon}</div><div class="cwel-t">${ag.title}</div><div class="cwel-s">${ag.sub}</div>
+      <div class="suggs">${ag.suggestions.map(s=>`<button class="sugg" onclick="askChat('${id}','${s.replace(/'/g,"\\'")}')">${s}</button>`).join('')}</div></div>
+    </div>
+    <div class="chat-ft"><div class="chat-row">
+      <textarea class="chat-in" id="ci-${id}" placeholder="質問を入力..." rows="1" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendChat('${id}')}"></textarea>
+      <button class="send-btn" onclick="sendChat('${id}')">➤</button>
+    </div></div>
+  </div>`;
+}
+function sendChat(id){
+  const inp=document.getElementById('ci-'+id);
+  const v=inp.value.trim();
+  if(!v)return;
+  inp.value='';
+  askChat(id,v);
+}
+function askChat(id,q){
+  const ag=AGENTS[id];
+  const wrap=document.getElementById('cm-'+id);
+  const cwel=wrap.querySelector('.cwel');
+  if(cwel)cwel.remove();
+  const c=COLORS[ag.color];
+  wrap.insertAdjacentHTML('beforeend',`<div class="mrow u"><div class="mav" style="background:#4B5563">You</div><div class="mb u">${q}</div></div>`);
+  wrap.scrollTop=wrap.scrollHeight;
+  const typingId='typing-'+Date.now();
+  wrap.insertAdjacentHTML('beforeend',`<div class="mrow" id="${typingId}"><div class="mav" style="background:${c.main}">AI</div><div class="mb ai"><div class="typing"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div></div></div>`);
+  wrap.scrollTop=wrap.scrollHeight;
+  setTimeout(()=>{
+    document.getElementById(typingId).remove();
+    const ans=ag.answers[q]||ag.fallback;
+    wrap.insertAdjacentHTML('beforeend',`<div class="mrow"><div class="mav" style="background:${c.main}">AI</div><div class="mb ai">${ans}</div></div>`);
+    wrap.scrollTop=wrap.scrollHeight;
+  },900);
+}
+
+/* KNOWLEDGE PAGE */
+function renderKnow(){
+  return `<div class="wb-body" style="padding:0">
+    <div class="kstats">
+      <div class="kstat"><div class="kstat-ico">📄</div><div><div class="kstat-n">184</div><div class="kstat-l">取込済みドキュメント数</div></div></div>
+      <div class="kstat"><div class="kstat-ico">🔗</div><div><div class="kstat-n">4</div><div class="kstat-l">連携中の外部システム</div></div></div>
+      <div class="kstat"><div class="kstat-ico">📊</div><div><div class="kstat-n">12,400</div><div class="kstat-l">蓄積済み応募者・適性検査データ件数</div></div></div>
+      <div class="kstat"><div class="kstat-ico">💬</div><div><div class="kstat-n">37</div><div class="kstat-l">今月のフィードバック件数</div></div></div>
+    </div>
+    <div class="up-area" onclick="toast('ファイルアップロード画面を開きます（デモ）')">
+      <div class="up-ico">📤</div><div class="up-t">求人原稿・契約書・適性検査データ等をドラッグ&ドロップ</div><div class="up-s">Word / PDF / Excel / CSV 対応　ATS・タレントマネジメントシステムとのAPI連携も可能</div>
+    </div>
+    <div class="sec-t">連携中の外部データソース</div>
+    <div class="doc"><div class="doc-ico">🗂️</div><div class="doc-info"><div class="doc-n">ATS（応募者管理システム）</div><div class="doc-m"><span>連携ステータス：正常</span><span>最終同期：1時間前</span></div><div class="doc-tags"><span class="doc-tag">応募者データ</span><span class="doc-tag">選考ステータス</span></div></div><div class="doc-acts"><button class="dbtn">設定</button></div></div>
+    <div class="doc"><div class="doc-ico">📈</div><div class="doc-info"><div class="doc-n">タレントマネジメントシステム</div><div class="doc-m"><span>連携ステータス：正常</span><span>最終同期：3時間前</span></div><div class="doc-tags"><span class="doc-tag">既存社員データ</span><span class="doc-tag">評価・給与推移</span></div></div><div class="doc-acts"><button class="dbtn">設定</button></div></div>
+    <div class="doc"><div class="doc-ico">🏢</div><div class="doc-info"><div class="doc-n">組織図・部署役割データ</div><div class="doc-m"><span>連携ステータス：正常</span><span>最終更新：2026年6月1日</span></div><div class="doc-tags"><span class="doc-tag">組織構造</span></div></div><div class="doc-acts"><button class="dbtn">設定</button></div></div>
+    <div class="sec-t">最近取り込んだドキュメント</div>
+    <div class="doc"><div class="doc-ico">📝</div><div class="doc-info"><div class="doc-n">media_post_2026_03.pdf</div><div class="doc-m"><span>求人原稿作成AI用</span><span>2026年6月28日</span></div><div class="doc-tags"><span class="doc-tag">媒体掲載記事</span></div></div><div class="doc-acts"><button class="dbtn">閲覧</button><button class="dbtn">削除</button></div></div>
+    <div class="doc"><div class="doc-ico">📊</div><div class="doc-info"><div class="doc-n">適性検査結果_2026年6月分.csv</div><div class="doc-m"><span>人材フィット分析AI用</span><span>2026年7月2日</span></div><div class="doc-tags"><span class="doc-tag">適性検査</span></div></div><div class="doc-acts"><button class="dbtn">閲覧</button><button class="dbtn">削除</button></div></div>
+    <div class="doc"><div class="doc-ico">📄</div><div class="doc-info"><div class="doc-n">派遣先ヒアリングシート_アルファ物流.docx</div><div class="doc-m"><span>契約書自動生成AI用</span><span>2026年7月5日</span></div><div class="doc-tags"><span class="doc-tag">契約情報</span></div></div><div class="doc-acts"><button class="dbtn">閲覧</button><button class="dbtn">削除</button></div></div>
+  </div>`;
+}
+
+function resetAll(){
+  goHome();
+  for(const k in goodMap)delete goodMap[k];
+  for(const k in badMap)delete badMap[k];
+  toast('デモをリセットしました');
+}
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  clearTimeout(window._tt);
+  window._tt=setTimeout(()=>t.classList.remove('show'),2200);
+}
+</script>
+</body>
+</html>
